@@ -5,12 +5,12 @@ export const contact='mailto:samueljfrausto@gmail.com';
 // A project may belong to several lenses; its case and evidence remain canonical.
 export const categories={
  'product-management':{label:'Product design',color:'#c8461e',projects:['alma','suzchews','clinical','duo','scarlet']},
- xr:{label:'XR & Creative tech',color:'#6b49d7',projects:['synesthesia','pavilia','iyh','cyberpunk','clinical','baseball','traffic']},
- physical:{label:'Prototyping',color:'#087c62',projects:['duo','alma','suzchews','clinical','synesthesia','pavilia','scarlet','baseball']},
+ xr:{label:'XR & Creative tech',color:'#6b49d7',projects:['synesthesia','studio','pavilia','iyh','cyberpunk','clinical','baseball','traffic']},
+ physical:{label:'Prototyping',color:'#087c62',projects:['duo','studio','alma','suzchews','clinical','synesthesia','pavilia','scarlet','baseball']},
  brand:{label:'Product Management',color:'#c53468',projects:['suzchews','duo','jamba']},
- research:{label:'Research',color:'#1769bd',projects:['suzchews','tet2','traffic']}
+ research:{label:'Research',color:'#1769bd',projects:['studio','suzchews','tet2','traffic']}
 };
-export const projectOrder=['alma','duo','synesthesia','suzchews','pavilia','clinical','scarlet','cyberpunk','iyh','baseball','jamba','tet2','traffic'];
+export const projectOrder=['studio','alma','duo','synesthesia','suzchews','pavilia','clinical','scarlet','cyberpunk','iyh','baseball','jamba','tet2','traffic'];
 export const affiliations={
  edwards:{label:'Edwards Lifesciences',projects:['alma','clinical']},
  jelsert:{label:'Jel Sert',projects:['jamba']},
@@ -21,6 +21,21 @@ const section=(id,title,...paragraphs)=>({id,title,paragraphs});
 const sketch=id=>`assets/design/desktop-imgMedia${id[0].toUpperCase()+id.slice(1)}.webp`;
 const clip=(file,poster,caption,description)=>({src:'assets/media/'+file,poster,caption,description,silent:true});
 export const projects={
+ studio:{
+  title:'Workflow Studio',detail:'Interactive planner for digital twins',status:'Independent project · Working browser tool',
+  summary:'I wanted a way to plan a simulation before I knew which Omniverse tools to use. I designed a map that starts with what you have and the decision you need to make.',
+  action:['Open Workflow Studio','/projects/workflow-studio/'],previewLink:true,
+  artifact:['assets/design/workflow-studio.png','A warehouse test mapped from CAD and site access to a forklift controller.'],
+  sections:[
+   {...section('handoffs','What does the next step need?','A CAD model can show a forklift’s shape. To test how it stops for a pedestrian, you still need its joints, measured response, sensor calibration and a controller. The planner flags those gaps and shows how each step feeds the next.'),
+    links:[['Explore the catalog','/projects/workflow-studio/catalog/'],['Warehouse case','/projects/workflow-studio/catalog/#cases/warehouse']]},
+   {...section('terrain','A view from space and a surface to drive on','The lunar rover example separates 360° camera footage from the terrain under a wheel. You can export a panoramic frame as an OpenUSD scene and inspect a lunar elevation grid from NASA’s Lunar Orbiter Laser Altimeter. The rover comparisons are illustrative.'),
+    links:[['Explore the lunar rover study','/projects/workflow-studio/#project/lunar/scope-1']]},
+   {...section('traffic','Trace a real experiment','Follow the work behind our Hivemind traffic study and compare it with a proposed redesign. The walkthrough explains why a change in the baseline alters what the team can conclude.'),
+    links:[['Original workflow','/projects/workflow-studio/#project/actual/scope-1'],['Proposed workflow','/projects/workflow-studio/#project/better/scope-1'],['Interview walkthrough','/projects/workflow-studio/interview/'],['Pilot results','/projects/hivemind/']]},
+   section('role','My role','I defined the project, the workflow questions and the interaction model. I used AI assistance for research, implementation and testing. The Studio plans simulations. The lunar study is an independent proposal and uses public NASA data.')
+  ]
+ },
  alma:{title:'Alma',detail:'Interactive heart guide',status:'Working browser experience',image:sketch('alma'),route:'alma.html',summary:'An Edwards side project helping employees explore heart anatomy.',intro:'An Edwards side project: an informational, interactive guide to heart anatomy for Edwards employees. I shaped the learning sequence, controls and visual direction, then reviewed phased AI-assisted implementation.',action:['Open Alma',live+'/projects/heart-valve/app/'],
  video:clip('alma-cycle.mp4','assets/design/v08-desktop-imgNotebookV08VideoPoster.webp','Original Alma demo · heart anatomy and poses by 3D4SCI.','The cardiac-cycle dial changes the simulated beat. Valves open and close, blood moves through the heart, and pressure indicators change together. This five-second recording is a current interaction, not a before-and-after comparison.'),
  sections:[section('problem','The problem','Explain an unfamiliar subject without overwhelming someone with text. I wanted people to act, see what changes, and explore the relationship between the parts.'),section('role','My contribution','I directed the learning goals, lesson sequence, interactions and visual review. Claude Code supported coding, debugging and iteration under my direction. The anatomy and heartbeat poses are purchased assets by 3D4SCI, prepared for browser delivery.'),{...section('decisions','One switch. Two visible states.','In The Four Valves, a two-position switch moves between “The way in” and “The way out.” The model and open/shut labels change together. That gives the comparison a clear focus without asking the visitor to infer the state from motion alone.','The way in: mitral and tricuspid valves are open; aortic and pulmonary valves are shut. The way out reverses those pairs.'),figures:[['assets/design/alma-imgMediaAlmaIn.webp','The way in — mitral and tricuspid open; aortic and pulmonary shut.'],['assets/design/alma-imgMediaAlmaOut.webp','The way out — aortic and pulmonary open; mitral and tricuspid shut.']],caption:'Actual captures of two states in the same experience, not a before-and-after redesign. Heart anatomy and poses: 3D4SCI.'}, {...section('process','AI built in phases. I reviewed each one.','When the AI initially tried to build everything at once, I restarted with a phased plan we created together. Before advancing, I checked whether each interaction matched my intent, fit the overall experience, and communicated the intended concept.'),quote:'Each phase has an explicit done-when. Do not proceed until it’s met. Check in between phases rather than assuming scope.',note:'Selected text from the original plan. It corroborates the planned process, not completion of every phase or formal learning validation.',links:[['Download planning excerpt','assets/media/build-plan-excerpt.txt']]},section('refinement','Less reading. More room to explore.','I first noticed that the sections contained too much information. Watching one person use Alma, I then noticed their attention gravitate toward the buttons. I added an opening title and simplified the dense final section so each section’s main idea was easier to pick out.','This was one informal observation, not a formal usability study or eye-tracking research.'),section('result','A working experience, with clear limits','Alma connects a 3D heart, interactive controls and diagrams in a browser. I reviewed the interactions against my teaching goals. Formal learning outcomes have not been measured, and software checks do not establish clinical accuracy.'),section('credits','Tools and credits','Samuel: learning and interaction direction, visual review and decisions at each stage. Claude Code: AI-assisted implementation, debugging and iteration. 3D4SCI: purchased anatomy and poses. TypeScript, Three.js, HTML/CSS and Blender supported the implementation and asset preparation.')]},
@@ -82,4 +97,4 @@ export const about={
   section('outside','Outside work','Outside of work and school, I play USC Club Baseball, surf, hike and play Overwatch.')
  ]
 };
-export function home(id){return ({alma:'product-management',suzchews:'product-management',clinical:'product-management',synesthesia:'xr',pavilia:'xr',iyh:'xr',cyberpunk:'xr',duo:'physical',scarlet:'physical',baseball:'physical',jamba:'brand',tet2:'research',traffic:'research'})[id]||'product-management';}
+export function home(id){return ({studio:'research',alma:'product-management',suzchews:'product-management',clinical:'product-management',synesthesia:'xr',pavilia:'xr',iyh:'xr',cyberpunk:'xr',duo:'physical',scarlet:'physical',baseball:'physical',jamba:'brand',tet2:'research',traffic:'research'})[id]||'product-management';}

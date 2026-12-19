@@ -1,6 +1,7 @@
 // Tags describe the contribution documented in each canonical case, not a proficiency rating.
 export const skills={interaction:'Interaction design',learning:'Learning design',prototyping:'Prototyping',unity:'Unity integration',spatial:'XR & spatial design',modeling:'3D modeling',animation:'3D animation',research:'Research & analysis',communication:'Communication',strategy:'Product & brand concepts'};
 export const discovery={
+ studio:{skills:['research','interaction','prototyping','spatial'],note:'Independent project. I designed the workflow and interface with AI-assisted implementation.'},
  alma:{skills:['interaction','learning','prototyping'],note:'Learning flow and controls; AI-assisted implementation.'},
  suzchews:{skills:['strategy','research','prototyping'],note:'A literature-informed digital product concept and interactive calculator.'},
  clinical:{skills:['learning','interaction','prototyping','spatial'],note:'Training scenarios and implementation. Internal Edwards work.'},
@@ -29,6 +30,7 @@ export const previewCaptions={
 
 // Brief project definitions, grounded in the canonical cases. These describe the work, not new outcomes.
 export const projectDescriptions={
+ studio:'Plan an Omniverse digital twin from the data you have. Try a warehouse, a lunar rover or our Hivemind traffic study.',
  alma:'An Edwards side project: heart anatomy for employees.',
  duo:'An interactive restaurant pitch and Korean-learning puzzle box.',
  synesthesia:'Adjustable ambient worlds for Vision Pro.',
@@ -46,6 +48,7 @@ export const projectDescriptions={
 
 // Compact index cues. Full definitions and evidence remain in the selected preview and cases.
 export const projectIndexLabels={
+ studio:'Interactive digital twin planner',
  alma:'Heart anatomy guide',
  duo:'Restaurant pitch & puzzle box',
  synesthesia:'Vision Pro environments',
