@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interchange walkthrough | Hivemind v7</title>
+<meta name="description" content="Watch or download the 50-second Isaac Sim walkthrough of the I-10 and I-110 interchange, or follow the six views as still images.">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{font:16px/1.55 system-ui,sans-serif;color:#1e2c3b;background:white;margin:0}
+main{width:min(920px,91%);margin:24px auto 42px}
+a{color:#174fc5;text-underline-offset:3px}
+a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+nav,.files{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;font-size:15px;font-weight:540}
+nav{justify-content:space-between;padding-bottom:15px;border-bottom:1px solid #d7dee4}
+h1,h2{line-height:1.15;letter-spacing:-.035em}
+h1{font-size:clamp(26px,4vw,40px);margin:25px 0 12px}
+p{margin:0 0 15px;max-width:78ch}
+video{display:block;background:#172430;width:min(100%,max(490px,90vh - 16px));aspect-ratio:80/51;height:auto;margin:18px 0}
+.files{margin:18px 0}
+#stills{border-top:1px solid #d7dee4;margin-top:30px;padding-top:20px}
+h2{font-size:25px;margin:0 0 18px}
+.views{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+figure{margin:0;break-inside:avoid}img{display:block;width:100%;height:auto;background:#edf1f4}
+figcaption{font-size:15px;line-height:1.48;margin-top:8px}
+b{display:block;margin-bottom:3px}
+footer{margin-top:34px;border-top:1px solid #d7dee4;padding:18px 0;font-size:14px;color:#546272}
+@media(max-width:650px){.views{grid-template-columns:1fr}.files,nav{font-size:14px;column-gap:15px}}
+@media print{nav,video,.files{display:none}.views{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="/projects/hivemind/">Hivemind v7 study</a><a href="#stills">Skip to stills</a></nav>
+<h1>The I-10 and I-110 interchange</h1>
+<p>This 50-second Isaac Sim demonstration shows how 600 simulated cars move through the interchange. Half use v7. The <a href="/projects/hivemind/#results">study results</a> come from 144 separate runs.</p>
+<div class="files">
+<a href="/projects/hivemind/walkthrough.mp4" download="Hivemind-walkthrough.mp4">Download MP4 (7.6 MB)</a>
+<a href="/projects/hivemind/walkthrough.mp4">Open video directly</a>
+<a href="/projects/hivemind/tour.mp4">Full resolution (95 MB)</a>
+</div>
+<video controls muted playsinline preload="none" width="1120" height="714" poster="/projects/hivemind/tour.jpg" src="/projects/hivemind/walkthrough.mp4" aria-label="Silent, captioned walkthrough of the freeway model"><a href="/projects/hivemind/walkthrough.mp4">Open the video</a></video>
+<section id="stills"><h2>The walkthrough in six views</h2>
+<div class="views">
+<figure><img src="/projects/hivemind/view-01.jpg" width="1536" height="864" alt="North-facing aerial view over the I-10 and I-110 junction"><figcaption><b>0:00 &nbsp; Interchange</b>I-10 crosses the frame. I-110 continues north toward downtown Los Angeles.</figcaption></figure>
+<figure><img src="/projects/hivemind/view-02.jpg" width="1536" height="864" alt="Interchange ramps from the southeast"><figcaption><b>0:08 &nbsp; Ramps</b>The elevated ramps carry cars over several other roads.</figcaption></figure>
+<figure><img src="/projects/hivemind/view-03.jpg" width="1536" height="864" alt="Right lane branching at the N104 exit"><figcaption><b>0:16 &nbsp; N104 exit</b>Cars in the right lane can continue east on I-10 or take the exit to I-110 South.</figcaption></figure>
+<figure><img src="/projects/hivemind/view-04.jpg" width="1536" height="864" alt="Eastbound I-10 narrowing at N15"><figcaption><b>0:24 &nbsp; N15 lane drop</b>At the same simulation time farther east, three lanes narrow to two.</figcaption></figure>
+<figure><img src="/projects/hivemind/view-05.jpg" width="1920" height="1080" alt="Chase view of traffic with raised markers and a visible cyan link"><figcaption><b>0:32 &nbsp; Vehicle links</b>The viewer hides links of 60 metres or more. A green marker can mean a partner is out of display range. The cyan line belongs to a separate group.</figcaption></figure>
+<figure><img src="/projects/hivemind/view-06.jpg" width="1536" height="864" alt="Four outer return roads enclosing the interchange"><figcaption><b>0:44 &nbsp; Return roads</b>Four artificial roads return cars to the freeway for another trip. This keeps the simulated fleet size fixed.</figcaption></figure>
+</div></section>
+<footer>Sam Frausto, Hudson Kaneko and Lorenzo Ametrano. Led by Adam Hughes.<br>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> under the Open Database License.</footer>
+</main>
+</body></html>

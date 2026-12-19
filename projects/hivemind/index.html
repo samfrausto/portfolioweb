@@ -510,6 +510,10 @@ body.paper #roads{height:305px}
  #overview>.reading p{margin-top:6pt}
  .printdata{margin-top:10pt}
 }
+.filmPaths{display:flex;align-items:baseline;flex-wrap:wrap;gap:7px 20px;margin:12px 0 16px;font-size:14px;font-weight:570}
+#filmStatus{font-size:15px;margin:11px 0 0;color:var(--ink);font-weight:610}
+@media screen and (max-width:550px){.filmPaths{gap:12px 18px;font-size:13px}.watch figcaption{gap:8px 15px}}
+@media print{.filmPaths,#filmStatus{display:none!important}}
 </style></head>
 <body>
 <a class="skip" href="#report">Skip to study</a>
@@ -537,10 +541,10 @@ body.paper #roads{height:305px}
 </div>
 <figure class="watch">
 <a class="watch-link" href="#methods/film" data-watch aria-label="Play the 50-second walkthrough of the 600-car model">
-<img alt="Aerial view of I-10 and I-110 in the Isaac Sim demonstration" width="1920" height="1080" src="view-01.jpg">
+<img alt="Aerial view of I-10 and I-110 in the Isaac Sim demonstration" width="1920" height="1080" src="/projects/hivemind/view-01.jpg">
 <span class="watch-label"><svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#fff"/><path d="M14 10.5 26 18 14 25.5Z" fill="#162432"/></svg>Play the walkthrough<span>0:50</span></span>
 </a>
-<figcaption><span>600-car demonstration</span><a href="#methods/replay">View the 1,400-car replay</a></figcaption>
+<figcaption><span>600-car demonstration</span><a href="/projects/hivemind/walkthrough.html">Video &amp; stills</a><a href="#methods/replay">1,400-car replay</a></figcaption>
 </figure>
 </div>
 <figure id="arrival">
@@ -596,8 +600,8 @@ body.paper #roads{height:305px}
 <figure class="locator"><canvas id="inset" width="840" height="456" role="img" aria-label="Map of eastbound I-10. The N104 exit lies west of the N15 lane drop."></canvas></figure>
 </div>
 <div class="sidefilms">
-<figure><h3>N104 exit</h3><video id="v03" aria-label="Eastbound lanes at the N104 exit" playsinline muted controls preload="metadata" poster="view-03.jpg" src="view-03.mp4"><a href="view-03.mp4">Open clip</a></video><figcaption>Drivers in the right lane can stay on I-10 or exit toward I-110 South.</figcaption><div class="queue" id="n104"></div><button class="link" data-site="i10_eb_n104_exit">N104 flow and queue data</button></figure>
-<figure><h3>N15 lane drop</h3><video id="v04" aria-label="Eastbound I-10 narrows to two lanes" playsinline muted controls preload="metadata" poster="view-04.jpg" src="view-04.mp4"><a href="view-04.mp4">Open clip</a></video><figcaption>Three eastbound lanes narrow to two.</figcaption><div class="queue" id="n15"></div><button class="link" data-site="i10_eb_lane_drop">N15 flow and queue data</button></figure>
+<figure><h3>N104 exit</h3><video id="v03" aria-label="Eastbound lanes at the N104 exit" playsinline muted controls preload="metadata" poster="/projects/hivemind/view-03.jpg" src="/projects/hivemind/view-03.mp4"><a href="/projects/hivemind/view-03.mp4">Open clip</a></video><figcaption>Drivers in the right lane can stay on I-10 or exit toward I-110 South.</figcaption><div class="queue" id="n104"></div><button class="link" data-site="i10_eb_n104_exit">N104 flow and queue data</button></figure>
+<figure><h3>N15 lane drop</h3><video id="v04" aria-label="Eastbound I-10 narrows to two lanes" playsinline muted controls preload="metadata" poster="/projects/hivemind/view-04.jpg" src="/projects/hivemind/view-04.mp4"><a href="/projects/hivemind/view-04.mp4">Open clip</a></video><figcaption>Three eastbound lanes narrow to two.</figcaption><div class="queue" id="n15"></div><button class="link" data-site="i10_eb_lane_drop">N15 flow and queue data</button></figure>
 </div>
 <div class="sync"><button class="outline" id="together">Play both views</button> Same eight seconds of simulated traffic</div>
 <div class="siteblock"><label>Monitoring site<select id="sitepick"><option value="i10_eb_n104_exit">I-10 eastbound · N104 exit</option><option value="i10_eb_n104_through">I-10 eastbound · N104 through</option><option value="i10_eb_lane_drop">I-10 eastbound · N15 lane drop</option><option value="i110_nb_funnel">I-110 northbound · Funnel</option><option value="san_pedro_connector">San Pedro connector</option></select></label><div id="siteData"></div></div>
@@ -610,7 +614,13 @@ body.paper #roads{height:305px}
 <h1>Methods</h1>
 <p class="lead">We used SUMO 1.27.1 to simulate a fixed population on a model of the I-10 and I-110 interchange. Four artificial return roads let each car start another route after reaching its destination.</p>
 <figure id="film" class="feature">
-<video id="tour" controls muted playsinline preload="none" poster="tour.jpg" src="tour.mp4" aria-label="Captioned 50-second tour of the model and driving rules" aria-describedby="subtitle"></video>
+<video id="tour" controls muted playsinline preload="none" poster="/projects/hivemind/tour.jpg" src="/projects/hivemind/walkthrough.mp4" aria-label="Captioned 50-second tour of the model and driving rules" aria-describedby="subtitle"><a href="/projects/hivemind/walkthrough.mp4">Open the 50-second video</a></video>
+<p id="filmStatus" role="status" hidden></p>
+<div class="filmPaths" aria-label="Walkthrough options">
+<a href="/projects/hivemind/walkthrough.mp4" download="Hivemind-walkthrough.mp4">Download MP4 (7.6 MB)</a>
+<a href="/projects/hivemind/tour.mp4">Full resolution (95 MB)</a>
+<a href="/projects/hivemind/walkthrough.html#stills">View six stills</a>
+</div>
 <figcaption><span id="subtitle"></span><span class="mediaNote">Isaac Sim demonstration with 600 vehicles and 50% v7 assignment. The pilot used separate simulations. <a href="#methods/replay">View recorded pilot positions.</a></span></figcaption>
 <div id="scenes" role="group" aria-label="Film chapters"><button data-time="0">0:00 Interchange</button><button data-time="8">0:08 Ramps</button><button data-time="16">0:16 Exit</button><button data-time="24">0:24 Lane drop</button><button data-time="32">0:32 Links</button><button data-time="44">0:44 Return roads</button></div>
 </figure>
@@ -635,7 +645,7 @@ body.paper #roads{height:305px}
 <div><dt>Hivemind v7</dt><dd>Selected cars target a 0.4-second gap behind a linked leader. They share speeds for routing, form groups, coordinate braking and make room for lane changes.</dd></div>
 </dl>
 <div class="two linkview">
-<figure><video id="v05" aria-label="Chase view showing green and white markers raised above roof sensors" playsinline muted controls preload="none" poster="view-05.jpg" src="view-05.mp4"><a href="view-05.mp4">Open clip</a></video><figcaption>Isaac Sim demonstration, 600 cars. The cyan line connects a separate group.</figcaption></figure>
+<figure><video id="v05" aria-label="Chase view showing green and white markers raised above roof sensors" playsinline muted controls preload="none" poster="/projects/hivemind/view-05.jpg" src="/projects/hivemind/view-05.mp4"><a href="/projects/hivemind/view-05.mp4">Open clip</a></video><figcaption>Isaac Sim demonstration, 600 cars. The cyan line connects a separate group.</figcaption></figure>
 <div><h3>Assignment and visible links</h3><p>A car keeps its policy throughout a run. The viewer shows a white marker when the distance between linked roof markers is under 60&nbsp;m. A green marker can mean the partner is farther away. The line to a partner behind the camera is hidden when it crosses too close to the lens.</p>
 <div id="inspect" role="group" aria-label="Pause at a measured marker distance"><button data-frame="60">2.5 s</button><button data-frame="80">3.3 s</button><button data-frame="120">5 s</button><button data-frame="216">9 s</button></div>
 <output id="state" aria-live="polite"></output><button class="link" id="resume" hidden>Resume</button></div>
@@ -655,9 +665,9 @@ body.paper #roads{height:305px}
 <div class="maplegend"><span>Regular</span><span id="keyAssigned">Assigned to v7</span></div>
 <p class="note">We projected lane positions from five-second samples. The map enlarges the cars. Color indicates assigned policy. Links and exact lane changes cannot be inferred from this view.</p>
 <details id="angles"><summary>View the simulated interchange and the return roads</summary>
-<div class="sidefilms"><figure><video id="v01" aria-label="View north from the south side of the interchange" playsinline muted controls preload="none" poster="view-01.jpg" src="view-01.mp4"><a href="view-01.mp4">Open clip</a></video><figcaption>I-10 crosses I-110 south of downtown Los Angeles.</figcaption></figure>
-<figure><video id="v02" aria-label="View from southeast showing ramps and separate road decks" playsinline muted controls preload="none" poster="view-02.jpg" src="view-02.mp4"><a href="view-02.mp4">Open clip</a></video><figcaption>From the southeast, ramps pass above several other roadways.</figcaption></figure>
-<figure><video id="v06" aria-label="Four artificial outer roads around the model" playsinline muted controls preload="none" poster="view-06.jpg" src="view-06.mp4"><a href="view-06.mp4">Open clip</a></video><figcaption>Four return roads carry vehicles back to the freeway. These roads are synthetic.</figcaption></figure></div><p class="note">All three views show the 600-car demonstration.</p></details>
+<div class="sidefilms"><figure><video id="v01" aria-label="View north from the south side of the interchange" playsinline muted controls preload="none" poster="/projects/hivemind/view-01.jpg" src="/projects/hivemind/view-01.mp4"><a href="/projects/hivemind/view-01.mp4">Open clip</a></video><figcaption>I-10 crosses I-110 south of downtown Los Angeles.</figcaption></figure>
+<figure><video id="v02" aria-label="View from southeast showing ramps and separate road decks" playsinline muted controls preload="none" poster="/projects/hivemind/view-02.jpg" src="/projects/hivemind/view-02.mp4"><a href="/projects/hivemind/view-02.mp4">Open clip</a></video><figcaption>From the southeast, ramps pass above several other roadways.</figcaption></figure>
+<figure><video id="v06" aria-label="Four artificial outer roads around the model" playsinline muted controls preload="none" poster="/projects/hivemind/view-06.jpg" src="/projects/hivemind/view-06.mp4"><a href="/projects/hivemind/view-06.mp4">Open clip</a></video><figcaption>Four return roads carry vehicles back to the freeway. These roads are synthetic.</figcaption></figure></div><p class="note">All three views show the 600-car demonstration.</p></details>
 </section>
 <section id="audit"><h2>Run integrity and incident review</h2>
 <div class="reading">
@@ -685,7 +695,7 @@ body.paper #roads{height:305px}
 <section class="page" id="data" aria-label="Data and sources">
 <h1>Data and sources</h1>
 <p class="lead">The data package contains seven CSV files, a field guide, a Python script and checksums. It includes all three seeds and every comparison. The downloadable data cover the circulating freeway pilot.</p>
-<a class="download" href="study-data.zip" download>Download study data <span>ZIP</span></a>
+<a class="download" href="/projects/hivemind/study-data.zip" download>Download study data <span>ZIP</span></a>
 <section id="example">
 <h2>Reproduce the 30.95% result</h2>
 <p>These counts cover the last 20 minutes at 1,400 cars. Each active policy applied to the same 700 cars within a seed. In the all-regular run, no car was assigned.</p>
@@ -825,7 +835,7 @@ function receiveFrames(){
 let fetchingPositions=false;function preloadPositions(){if(fetchingPositions)return;fetchingPositions=true;
  const js=document.createElement('script');
  $('motion').textContent='Loading…';$('motion').disabled=true;$('timeline').disabled=true;$('scenario').disabled=true;
- js.src='positions.js';js.onload=receiveFrames;
+ js.src='/projects/hivemind/positions.js';js.onload=receiveFrames;
  js.onerror=()=>{$('motion').textContent='Reload for replay';$('motion').disabled=false;$('motion').onclick=()=>location.reload()};
  document.head.appendChild(js);
 }
@@ -1098,17 +1108,35 @@ function route(start=false){
  if(dest)dest.scrollIntoView({block:'start'});else window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',()=>route());
+const tourPlayer=$('tour'),filmStatus=$('filmStatus');
+function reportFilmIssue(error){
+ if(error?.name==='AbortError')return;
+ filmStatus.textContent=error?.name==='NotAllowedError'
+  ? 'Press Play on the video, or use the download or stills below.'
+  : 'The video could not play here. Download the MP4 or follow the six stills below.';
+ filmStatus.hidden=false
+}
+function playWalkthrough(at){
+ try{
+  if(tourPlayer.error)tourPlayer.load();
+  tourPlayer.currentTime=at;
+  tourPlayer.play()?.catch(reportFilmIssue)
+ }catch(error){reportFilmIssue(error)}
+}
+tourPlayer.addEventListener('error',()=>reportFilmIssue(tourPlayer.error));
+tourPlayer.addEventListener('playing',()=>{filmStatus.hidden=true});
 document.addEventListener('click',e=>{
  const a=e.target.closest('a[href^="#"]');
  if(!a)return;
  if(a.hasAttribute('data-watch')&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.shiftKey&&e.button===0){
   e.preventDefault();
-  if(a.hash!==location.hash)history.pushState(null,'',a.hash);
+  if(a.hash!==location.hash){
+   try{history.pushState(null,'',a.hash)}
+   catch{location.href='/projects/hivemind/walkthrough.html';return}
+  }
   route();
-  const tour=$('tour');
-  tour.currentTime=0;
-  tour.focus({preventScroll:true});
-  tour.play().catch(()=>{});
+  tourPlayer.focus({preventScroll:true});
+  playWalkthrough(0);
   return
  }
  if(a.classList.contains('skip')){e.preventDefault();$('report').focus();return}
@@ -1123,7 +1151,7 @@ $('tour').ontimeupdate=()=>{
  slides.forEach(b=>b===button?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))
 };
 $('tour').ontimeupdate();
-for(const b of slides)b.onclick=()=>{$('tour').currentTime=Number(b.dataset.time);$('tour').play().catch(()=>{});};
+for(const b of slides)b.onclick=()=>playWalkthrough(Number(b.dataset.time));
 for(const v of videos){
  v.addEventListener('play',()=>{
    map.pause();if(!media.has(v)){together=false;$('together').textContent='Play both views'}
@@ -1230,7 +1258,7 @@ $('toResults').onclick=()=>choose(focusShare,$('against').value,'1400');
 $('brakeCheck').onclick=()=>choose(100,'av-tight-app','1400','brake45_per1000km');
 new ResizeObserver(plot).observe($('lines'));
 new ResizeObserver(()=>drawPlan($('inset'),false,true)).observe($('inset'));
-if(/^#(design|matrix|rho|library|documents|doc-[a-z-]+)$/.test(location.hash))location.replace('atlas.html'+location.hash);
+if(/^#(design|matrix|rho|library|documents|doc-[a-z-]+)$/.test(location.hash))location.replace('/projects/hivemind/atlas.html'+location.hash);
 route(true);
 document.fonts.ready.then(()=>{drawPlan($('inset'),false,true);map.layout();plot();const a=location.hash.split('/')[1];if(a&&$(a)&&!$(a).closest('.page')?.hidden)$(a).scrollIntoView()});
 
